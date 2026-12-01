@@ -55,7 +55,7 @@ for spec in specs {
     let clipPath = NSBezierPath(roundedRect: iconRect, xRadius: cornerRadius, yRadius: cornerRadius)
     clipPath.addClip()
 
-    let cropMargin = sourceImage.size.width * 0.19
+    let cropMargin = sourceImage.size.width * 0.10
     let sourceRect = NSRect(
         x: cropMargin,
         y: cropMargin,
