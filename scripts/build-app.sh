@@ -29,9 +29,8 @@ ICONSET_DIR="$DIST_DIR/AppIcon.iconset"
 rm -rf "$APP_DIR" "$ICONSET_DIR"
 mkdir -p "$APP_DIR/Contents/MacOS" "$APP_DIR/Contents/Resources"
 
-echo "Generating TYNI AppIcon.icns..."
-swift "$ROOT_DIR/scripts/generate_icon.swift" "$ROOT_DIR/assets/tyni-logo.png" "$ICONSET_DIR"
-cp "$ICONSET_DIR/icon_32x32@2x.png" "$APP_DIR/Contents/Resources/MenuBarIcon.png"
+echo "Generating TYNI AppIcon.icns and MenuBarIcon.png..."
+swift "$ROOT_DIR/scripts/generate_icon.swift" "$ROOT_DIR/assets/tyni-logo.png" "$ICONSET_DIR" "$APP_DIR/Contents/Resources/MenuBarIcon.png"
 iconutil -c icns "$ICONSET_DIR" -o "$APP_DIR/Contents/Resources/AppIcon.icns"
 rm -rf "$ICONSET_DIR"
 
