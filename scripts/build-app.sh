@@ -31,6 +31,7 @@ mkdir -p "$APP_DIR/Contents/MacOS" "$APP_DIR/Contents/Resources"
 
 echo "Generating TYNI AppIcon.icns..."
 swift "$ROOT_DIR/scripts/generate_icon.swift" "$ROOT_DIR/assets/tyni-logo.png" "$ICONSET_DIR"
+cp "$ICONSET_DIR/icon_32x32@2x.png" "$APP_DIR/Contents/Resources/MenuBarIcon.png"
 iconutil -c icns "$ICONSET_DIR" -o "$APP_DIR/Contents/Resources/AppIcon.icns"
 rm -rf "$ICONSET_DIR"
 

@@ -62,9 +62,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     private func setupStatusBar() {
-        statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
-        statusItem.button?.title = "😡"
-        statusItem.button?.toolTip = "TYNI — YouTube Not Interested Trigger"
+        statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
+        if let iconURL = Bundle.main.url(forResource: "MenuBarIcon", withExtension: "png"),
+           let image = NSImage(contentsOf: iconURL) {
+            image.size = NSSize(width: 18, height: 18)
+            image.isTemplate = false
+            statusItem.button?.image = image
+            statusItem.button?.title = ""
+        } else {
+            statusItem.button?.title = "😡"
+        }
+        statusItem.button?.toolTip = "TYNI — Thank You, Not Interested"
 
         let menu = NSMenu()
         statusMenuItem.isEnabled = false
@@ -407,10 +415,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     private func flashIcon() {
-        statusItem.button?.title = "💥"
-        Task { @MainActor [weak self] in
-            try? await Task.sleep(nanoseconds: 350_000_000)
-            self?.statusItem.button?.title = "😡"
+        guard let button = statusItem.button else { return }
+        if button.image != nil {
+            button.alphaValue = 0.45
+            Task { @MainActor [weak self] in
+                try? await Task.sleep(nanoseconds: 250_000_000)
+                self?.statusItem.button?.alphaValue = 1.0
+            }
+        } else {
+            button.title = "💥"
+            Task { @MainActor [weak self] in
+                try? await Task.sleep(nanoseconds: 350_000_000)
+                self?.statusItem.button?.title = "😡"
+            }
         }
     }
 
